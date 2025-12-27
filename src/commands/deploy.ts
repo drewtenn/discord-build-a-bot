@@ -25,14 +25,20 @@ export const data = new SlashCommandBuilder()
   )
   .addStringOption((option) =>
     option
-      .setName('branch')
-      .setDescription('The branch to deploy (default: main)')
+      .setName('image_tag')
+      .setDescription('Image tag: git SHA, staging-latest, or production-previous (default: staging-latest)')
       .setRequired(false)
   )
-  .addStringOption((option) =>
+  .addBooleanOption((option) =>
     option
-      .setName('workflow')
-      .setDescription('The workflow file name (default: deploy.yml)')
+      .setName('skip_migrations')
+      .setDescription('Skip database migrations')
+      .setRequired(false)
+  )
+  .addBooleanOption((option) =>
+    option
+      .setName('skip_backup')
+      .setDescription('Skip database backup (production only)')
       .setRequired(false)
   );
 
@@ -41,23 +47,28 @@ export async function execute(
 ): Promise<void> {
   const repo = interaction.options.getString('repo', true);
   const environment = interaction.options.getString('environment', true);
-  const branch = interaction.options.getString('branch') ?? 'main';
-  const workflow = interaction.options.getString('workflow') ?? 'deploy.yml';
+  const imageTag = interaction.options.getString('image_tag') ?? 'staging-latest';
+  const skipMigrations = interaction.options.getBoolean('skip_migrations') ?? false;
+  const skipBackup = interaction.options.getBoolean('skip_backup') ?? false;
 
   await interaction.deferReply();
 
   try {
     await triggerWorkflow({
       repo,
-      workflowId: workflow,
-      ref: branch,
+      workflowId: 'deploy.yml',
+      ref: 'main',
       inputs: {
         environment,
+        image_tag: imageTag,
+        skip_migrations: String(skipMigrations),
+        skip_backup: String(skipBackup),
       },
     });
 
     await interaction.editReply(
-      `Deploy triggered for **${repo}** to **${environment}** from branch **${branch}** using workflow **${workflow}**`
+      `Deploy triggered for **${repo}** to **${environment}**\n` +
+      `Image: \`${imageTag}\` | Migrations: ${skipMigrations ? 'skipped' : 'enabled'} | Backup: ${skipBackup ? 'skipped' : 'enabled'}`
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
