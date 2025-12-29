@@ -14,6 +14,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Log runner type
+        run: |
+          echo "Runner name: ${{ runner.name }}"
+          echo "Runner OS: ${{ runner.os }}"
+          if [ "${{ runner.environment }}" = "github-hosted" ]; then
+            echo "✓ Running on GitHub-hosted runner"
+          else
+            echo "✓ Running on self-hosted runner"
+          fi
+
       - name: Checkout code
         uses: actions/checkout@v4
 
