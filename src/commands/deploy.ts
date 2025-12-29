@@ -10,8 +10,8 @@ export const data = new SlashCommandBuilder()
   .addStringOption((option) =>
     option
       .setName('repo')
-      .setDescription('The repository name')
-      .setRequired(true)
+      .setDescription('The repository name (default: 3dot3-store)')
+      .setRequired(false)
   )
   .addStringOption((option) =>
     option
@@ -45,7 +45,7 @@ export const data = new SlashCommandBuilder()
 export async function execute(
   interaction: ChatInputCommandInteraction
 ): Promise<void> {
-  const repo = interaction.options.getString('repo', true);
+  const repo = interaction.options.getString('repo') ?? '3dot3-store';
   const environment = interaction.options.getString('environment', true);
   const imageTag = interaction.options.getString('image_tag') ?? 'staging-latest';
   const skipMigrations = interaction.options.getBoolean('skip_migrations') ?? false;

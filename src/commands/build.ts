@@ -10,8 +10,8 @@ export const data = new SlashCommandBuilder()
   .addStringOption((option) =>
     option
       .setName('repo')
-      .setDescription('The repository name')
-      .setRequired(true)
+      .setDescription('The repository name (default: 3dot3-store)')
+      .setRequired(false)
   )
   .addStringOption((option) =>
     option
@@ -29,7 +29,7 @@ export const data = new SlashCommandBuilder()
 export async function execute(
   interaction: ChatInputCommandInteraction
 ): Promise<void> {
-  const repo = interaction.options.getString('repo', true);
+  const repo = interaction.options.getString('repo') ?? '3dot3-store';
   const branch = interaction.options.getString('branch') ?? 'main';
   const workflow = interaction.options.getString('workflow') ?? 'build.yml';
 
