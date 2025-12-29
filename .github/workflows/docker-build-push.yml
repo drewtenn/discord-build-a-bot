@@ -1,6 +1,7 @@
 name: Build and Push Docker Image
 
 on:
+  workflow_dispatch:
   pull_request:
     types: [closed]
     branches:
@@ -8,8 +9,8 @@ on:
 
 jobs:
   build-and-push:
-    # Only run if the PR was merged (not just closed)
-    if: github.event.pull_request.merged == true
+    # Run if PR was merged or manually triggered
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     steps:
