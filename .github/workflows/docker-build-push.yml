@@ -11,7 +11,7 @@ jobs:
   build-and-push:
     # Run if PR was merged or manually triggered
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
 
     steps:
       - name: Log runner type
