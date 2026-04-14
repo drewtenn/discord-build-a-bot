@@ -18,7 +18,7 @@
   "license": "ISC",
   "dependencies": {
     "@octokit/rest": "^22.0.1",
-    "discord.js": "^14.25.1",
+    "discord.js": "^14.26.3",
     "dotenv": "^17.2.3"
   },
   "devDependencies": {
